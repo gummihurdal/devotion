@@ -229,7 +229,8 @@ const MON=GI.MONTHS;
   if(el) el.innerHTML=DAYS[now.getDay()]+'<br>'+MON[now.getMonth()]+' '+now.getDate()+'<br>'+now.getFullYear();
 })();
 
-// Form submit via Formspree AJAX
+window.__cfOpened = Date.now();
+// The form posts to the site's own form service (go.graceforevery.day); EmailJS is the fallback
 document.getElementById('contact-form').addEventListener('submit', async function(e){
   e.preventDefault();
   const btn = document.getElementById('cf-submit');
@@ -239,12 +240,24 @@ document.getElementById('contact-form').addEventListener('submit', async functio
   btn.style.opacity = '0.6';
   errEl.style.display = 'none';
   try {
-    emailjs.init('JJk-GutLSrE4mwSPp');
-    await emailjs.sendForm('service_tnkrtd8', 'template_70w7fd8', this);
+    const f = this, src = (function(){ try { return sessionStorage.getItem('grace_src') || ''; } catch(e){ return ''; } })();
+    let sent = false;
+    try {
+      const r = await fetch('https://go.graceforevery.day/f/grace/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: f.name.value.trim(), email: f.email.value.trim(), subject: f.title.value.trim(), message: f.message.value.trim(),
+                               t: String(Date.now() - (window.__cfOpened || 0)), src: src }) });
+      const j = await r.json();
+      if (r.status === 422 || r.status === 429) { throw Object.assign(new Error(j.error || ''), { shown: true }); }
+      sent = r.ok && j.ok;
+    } catch (inner) { if (inner && inner.shown) throw inner; }
+    if (!sent) {                      /* the form service did not answer: send the old way, so no message is lost */
+      emailjs.init('JJk-GutLSrE4mwSPp');
+      await emailjs.sendForm('service_tnkrtd8', 'template_70w7fd8', f);
+    }
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
   } catch(e){
-    errEl.textContent = 'Could not send. Please email us directly at journey@azurenexus.com';
+    errEl.textContent = (e && e.shown && e.message) ? e.message : 'Could not send. Please email us directly at journey@azurenexus.com';
     errEl.style.display = 'block';
     btn.disabled = false;
     btn.textContent = 'Send Message →';
@@ -295,5 +308,6 @@ function sbClose(){document.getElementById('sidebar').classList.remove('open');d
 })();
 </script>
 <script>GI.apply();GI.mount('gi-lang');</script>
+<script src="contact-widget.js?v=20261220" defer></script>
 </body>
 </html>
