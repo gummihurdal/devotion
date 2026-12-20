@@ -1,0 +1,20 @@
+# Grace for Every Day
+
+> A free daily companion for the Christian life: one devotion for every day of the year (a Scripture reading, a short reflection and a prayer), 84 study lessons in twelve topics, sermons and music. In English and Spanish. On the web and as an app for iPhone and Android.
+
+## Read
+
+- [Today's devotion](https://graceforevery.day/devotion.html): the Scripture, reflection and prayer for today
+- [Calendar](https://graceforevery.day/calendar.html): the devotion for any date of the year
+- [Archive](https://graceforevery.day/archive.html): past devotions
+
+## Study
+
+- [Study](https://graceforevery.day/learn.html): 84 lessons, step by step
+- [Study topics](https://graceforevery.day/topics.html): the twelve topics
+- [The Well](https://graceforevery.day/well.html): sermons, music and more
+
+## About
+
+- [Contact](https://graceforevery.day/contact.html)
+- [Privacy](https://graceforevery.day/privacy.html)
